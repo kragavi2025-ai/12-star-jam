@@ -98,7 +98,7 @@ export default function AboutPage() {
       </div>
       </SectionBg>
 
-      {/* Chennai Campus Highlights & Layout */}
+      {/* Trichy Campus Highlights & Layout */}
       <SectionBg variant="corner-bl" tone="lavender" className="py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-slate-900/95 text-white rounded-3xl p-8 sm:p-12 space-y-8 text-left shadow-xl">
@@ -106,7 +106,7 @@ export default function AboutPage() {
             <div className="text-xs font-bold tracking-widest text-amber-400 uppercase">Our Setting</div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-outfit">A Safe & Happy Place to Grow</h2>
             <p className="text-slate-400 text-sm leading-relaxed">
-              A warm, welcoming campus in Chennai where children feel safe, active, and ready to learn every day.
+              A warm, welcoming campus in Trichy where children feel safe, active, and ready to learn every day.
             </p>
           </div>
 

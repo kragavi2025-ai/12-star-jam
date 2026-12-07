@@ -243,7 +243,7 @@ export default function HomePage() {
                     </div>
                     <h4 className="font-extrabold text-deep-forest text-xs uppercase tracking-wider group-hover:text-purple-700 transition-colors">Happy Beginning</h4>
                     <p className="text-[11px] text-dark-text/75 leading-relaxed font-sans">
-                      A warm, secure campus in Chennai where children feel happy and explore active play tools safely every day.
+                      A warm, secure campus in Trichy where children feel happy and explore active play tools safely every day.
                     </p>
                   </div>
 
@@ -736,7 +736,7 @@ export default function HomePage() {
           </h2>
           <div className="w-24 h-1 bg-gradient-pink-purple rounded-full mx-auto"></div>
           <p className="text-xs sm:text-sm text-dark-text leading-relaxed max-w-2xl mx-auto font-medium">
-            Admissions are open for our Play School (Montessori Education), Pre-KG, LKG, and UKG (ICSE Syllabus) programs. Follow these four simple steps to register, visit, and enroll at 12 * JAM School PRV LTD, Chennai.
+            Admissions are open for our Play School (Montessori Education), Pre-KG, LKG, and UKG (ICSE Syllabus) programs. Follow these four simple steps to register, visit, and enroll at 12 * JAM School PRV LTD, Trichy.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left pt-4">
             {[
@@ -812,9 +812,14 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-white text-xs sm:text-sm font-sans uppercase tracking-wider">Campus Location</h4>
-                    <p className="text-xs text-light-sage/90 mt-1 leading-normal">
-                      12 * JAM School PRV LTD, Chennai, Tamil Nadu - 600XXX
-                    </p>
+                    <a
+                      href="https://www.google.com/maps/place/10%C2%B052'16.9%22N+78%C2%B046'17.0%22E/@10.8713562,78.7688071,779m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d10.8713562!4d78.771382?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-light-sage/90 mt-1 leading-normal block hover:text-lime-accent transition-colors"
+                    >
+                      No. 15, Srinivasa Avenue, Thirumanamedu, Lalgudi, Trichy - 621218
+                    </a>
                   </div>
                 </div>
 
@@ -875,7 +880,7 @@ export default function HomePage() {
           <div className="w-20 h-1 bg-gradient-pink-purple rounded-full"></div>
           <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-pink-200 shadow-xl shadow-purple-900/5 bg-white">
             <iframe
-              src="https://maps.google.com/maps?q=Chennai,%20Tamil%20Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=10.8713562,78.771382&t=&z=16&ie=UTF8&iwloc=&output=embed"
               className="w-full h-full border-0"
               allowFullScreen={false}
               loading="lazy"

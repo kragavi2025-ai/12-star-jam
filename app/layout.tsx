@@ -21,8 +21,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "12 * JAM School PRV LTD | Chennai",
-  description: "A premium early childhood school in Chennai nurturing curiosity and inspiring growth in a safe, natural, and inspiring environment.",
+  title: "12 * JAM School PRV LTD | Trichy",
+  description: "A premium early childhood school in Thirumanamedu, Lalgudi, Trichy nurturing curiosity and inspiring growth in a safe, natural, and inspiring environment.",
   icons: {
     icon: "/images/logo/logo.jpeg",
   }

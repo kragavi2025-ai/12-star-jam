@@ -72,7 +72,7 @@ export default function ContactPage() {
           Contact & Enquiries
         </h1>
         <p className="text-slate-500 text-sm max-w-2xl font-normal">
-          Have query questions regarding school admissions processes or camp walks? Reach 12 * JAM School PRV LTD, Chennai, daily and file enquiry packets.
+          Have query questions regarding school admissions processes or camp walks? Reach 12 * JAM School PRV LTD, Trichy, daily and file enquiry packets.
         </p>
       </div>
       </SectionBg>
@@ -99,9 +99,14 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm font-outfit uppercase">Campus Location</h4>
-                  <p className="text-xs text-slate-600 mt-1 leading-normal">
-                    12 * JAM School PRV LTD, Chennai, Tamil Nadu - 600XXX
-                  </p>
+                  <a
+                    href="https://www.google.com/maps/place/10%C2%B052'16.9%22N+78%C2%B046'17.0%22E/@10.8713562,78.7688071,779m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d10.8713562!4d78.771382?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-slate-600 mt-1 leading-normal block hover:text-amber-600 transition-colors"
+                  >
+                    No. 15, Srinivasa Avenue, Thirumanamedu, Lalgudi, Trichy - 621218
+                  </a>
                 </div>
               </div>
 
@@ -281,14 +286,13 @@ export default function ContactPage() {
       </div>
       </SectionBg>
 
-      {/* Chennai Map Placeholder */}
+      {/* Trichy Map Location */}
       <SectionBg variant="corner-bl" tone="lavender" className="py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-left">
-        <h2 className="text-2xl font-extrabold text-slate-800 font-outfit uppercase">Our Chennai Location</h2>
+        <h2 className="text-2xl font-extrabold text-slate-800 font-outfit uppercase">Our Trichy Location</h2>
         <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-205 shadow-sm bg-slate-100">
-          {/* Map layout illustration placeholder */}
           <iframe
-            src="https://maps.google.com/maps?q=Chennai,%20Tamil%20Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            src="https://maps.google.com/maps?q=10.8713562,78.771382&t=&z=16&ie=UTF8&iwloc=&output=embed"
             className="w-full h-full border-0"
             allowFullScreen={false}
             loading="lazy"

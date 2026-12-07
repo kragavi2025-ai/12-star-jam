@@ -117,7 +117,7 @@ export default function Header() {
                 School PRV LTD
               </span>
               <span className="text-[9px] text-gold font-bold tracking-widest uppercase mt-0.5 leading-none">
-                Chennai
+                Trichy
               </span>
             </div>
           </Link>

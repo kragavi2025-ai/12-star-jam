@@ -41,7 +41,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-xs text-light-sage/90 max-w-sm leading-relaxed text-left">
-              At 12 * JAM School PRV LTD, Chennai, we nurture young minds in a safe, natural and inspiring environment to help them become confident, compassionate and capable individuals.
+              At 12 * JAM School PRV LTD, Trichy, we nurture young minds in a safe, natural and inspiring environment to help them become confident, compassionate and capable individuals.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -124,9 +124,14 @@ export default function Footer() {
             <ul className="space-y-3.5 text-xs text-left text-white/90">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
-                <span className="leading-tight">
-                  12 * JAM School PRV LTD, Chennai, Tamil Nadu - 600XXX
-                </span>
+                <a
+                  href="https://www.google.com/maps/place/10%C2%B052'16.9%22N+78%C2%B046'17.0%22E/@10.8713562,78.7688071,779m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d10.8713562!4d78.771382?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="leading-tight hover:text-lime-accent transition-colors"
+                >
+                  No. 15, Srinivasa Avenue, Thirumanamedu, Lalgudi, Trichy - 621218
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
@@ -162,7 +167,7 @@ export default function Footer() {
       {/* Bottom Copyright & Legals */}
       <div className="bg-deep-forest/40 border-t border-medium-green/20 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-white/70">
-          <p>© 2024 12 * JAM School PRV LTD, Chennai. All Rights Reserved.</p>
+          <p>© 2024 12 * JAM School PRV LTD, Trichy. All Rights Reserved.</p>
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="hover:text-lime-accent transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-lime-accent transition-colors">Terms & Conditions</Link>

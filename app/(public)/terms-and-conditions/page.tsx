@@ -23,7 +23,7 @@ export default function TermsAndConditionsPage() {
     },
     {
       title: '5. Intellectual Property',
-      body: 'All school branding, logos, photographs, text, and design elements on this website belong to 12 * JAM School PRV LTD, Chennai and may not be copied, reproduced, or redistributed without prior written permission.',
+      body: 'All school branding, logos, photographs, text, and design elements on this website belong to 12 * JAM School PRV LTD, Trichy and may not be copied, reproduced, or redistributed without prior written permission.',
     },
     {
       title: '6. Limitation of Liability',
@@ -58,7 +58,7 @@ export default function TermsAndConditionsPage() {
             Terms &amp; Conditions
           </h1>
           <p className="text-xs sm:text-sm text-dark-text/80 leading-relaxed max-w-2xl">
-            Clear guidelines governing the use of the 12 * JAM School PRV LTD website, admission enquiries, and campus services in Chennai.
+            Clear guidelines governing the use of the 12 * JAM School PRV LTD website, admission enquiries, and campus services in Trichy.
           </p>
         </div>
       </SectionBg>

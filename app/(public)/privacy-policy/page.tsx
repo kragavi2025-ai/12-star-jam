@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
     },
     {
       title: '5. Your Rights & Contact',
-      body: 'You may request to update or delete your submitted enquiry details at any time by contacting our school office in Chennai at +91 70105 85486 or emailing info.12starjampvtltd@gmail.com.',
+      body: 'You may request to update or delete your submitted enquiry details at any time by contacting our school office in Trichy at +91 70105 85486 or emailing info.12starjampvtltd@gmail.com.',
     },
   ];
 
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-xs sm:text-sm text-dark-text/80 leading-relaxed max-w-2xl">
-            12 * JAM School PRV LTD, Chennai is committed to protecting the privacy of our students, parents, and website visitors.
+            12 * JAM School PRV LTD, Trichy is committed to protecting the privacy of our students, parents, and website visitors.
           </p>
         </div>
       </SectionBg>

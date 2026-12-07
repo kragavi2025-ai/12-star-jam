@@ -20,7 +20,7 @@ export default function VisionMissionPage() {
           Vision & Mission
         </h1>
         <p className="text-slate-500 text-sm max-w-2xl">
-          At 12 * JAM School PRV LTD, our vision and mission declarations direct our institutional guidelines, academic methods, and security policies in Chennai.
+          At 12 * JAM School PRV LTD, our vision and mission declarations direct our institutional guidelines, academic methods, and security policies in Trichy.
         </p>
       </section>
 

@@ -18,7 +18,7 @@ export default function Hero() {
           <path d="M50 10 L52 48 L90 50 L52 52 L50 90 L48 52 L10 50 L48 48 Z" fill="currentColor" fillOpacity="0.08" />
         </svg>
       </div>
-      
+
       <div className="absolute -bottom-8 left-12 w-28 h-28 opacity-20 pointer-events-none z-0">
         <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-purple-600 transform rotate-45">
           <circle cx="50" cy="50" r="25" stroke="currentColor" strokeWidth="0.5" />
@@ -27,7 +27,7 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
+
         {/* Main Hero Copy */}
         <div className="lg:col-span-7 space-y-8 text-left z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-100/90 text-deep-forest text-[10px] font-extrabold uppercase tracking-widest border border-pink-300/60 shadow-xs">
@@ -43,7 +43,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-sm sm:text-base text-dark-text max-w-xl leading-relaxed font-medium">
-            A Montessori learning environment that celebrates natural discovery, self-confidence, and joyful creativity. Located in Chennai.
+            A Montessori learning environment that celebrates natural discovery, self-confidence, and joyful creativity. Located in Thirumanamedu, Lalgudi, Trichy.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
@@ -99,7 +99,7 @@ export default function Hero() {
 
       {/* Passing Contrast Arrow Prompt in Hero */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer">
-        <a 
+        <a
           href="#about"
           className="group flex flex-col items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-pink-300/70 shadow-lg shadow-purple-900/5 hover:border-pink-500 hover:shadow-pink-500/20 transition-all active:scale-95 duration-200"
           aria-label="Scroll down to explore"

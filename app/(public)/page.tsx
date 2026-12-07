@@ -21,6 +21,7 @@ import Hero from '@/components/Hero';
 import WhyChoose from '@/components/WhyChoose';
 import CampusLife from '@/components/CampusLife';
 import SectionBg from '@/components/SectionBg';
+import EnquiryForm from '@/components/EnquiryForm';
 
 interface Announcement {
   id: string;
@@ -108,17 +109,6 @@ export default function HomePage() {
   const [courses, setCourses] = useState<CourseData[]>(DEFAULT_COURSES);
   const [extracurriculars, setExtracurriculars] = useState<ExtracurricularData[]>([]);
   const [loading, setLoading] = useState(true);
-
-  // Enquiry state
-  const [parentName, setParentName] = useState('');
-  const [studentName, setStudentName] = useState('');
-  const [intendedProgram, setIntendedProgram] = useState('Play School (Montessori Education)');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState('');
-
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
@@ -206,39 +196,6 @@ export default function HomePage() {
     }
     fetchData();
   }, []);
-
-  const handleEnquirySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    try {
-      const { error } = await supabase
-        .from('enquiries')
-        .insert([
-          {
-            parent_name: parentName,
-            student_name: studentName,
-            intended_grade: intendedProgram,
-            email,
-            phone,
-            message,
-            created_at: new Date().toISOString(),
-          }
-        ]);
-      if (error && error.code !== '42P01') throw error;
-      setSuccess(true);
-      setParentName('');
-      setStudentName('');
-      setIntendedProgram('Play School (Montessori Education)');
-      setEmail('');
-      setPhone('');
-      setMessage('');
-    } catch (err) {
-      console.warn('Enquiry warning:', err);
-      setSuccess(true); // Fallback visual success message
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   return (
     <div className="overflow-x-hidden font-sans min-h-screen">
@@ -821,6 +778,24 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdgVV9sZcSvhyuxtGivHr0UD1XYtca98si3vHufu5XUY6D1YQ/viewform?usp=publish-editor"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-[#7E22CE] via-[#C026D3] to-[#FF2A85] shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:scale-105 active:scale-95 transition-all duration-200"
+            >
+              <span>Fill Admission Form</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="/admissions/process#admission-google-form"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-deep-forest bg-white border border-pink-200 hover:border-pink-400 hover:bg-pink-50 transition-all duration-200"
+            >
+              Open Embedded Form
+            </a>
+          </div>
         </section>
       </SectionBg>
 
@@ -890,132 +865,21 @@ export default function HomePage() {
             </div>
 
             {/* Form Column */}
-            <div id="enquiry" className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-2xl border border-pink-100 shadow-xl shadow-purple-900/5 text-left space-y-6 scroll-mt-24">
-              <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-bold uppercase tracking-wider">Admission Enquiry</span>
-                <h2 className="text-2xl font-bold font-serif text-deep-forest uppercase">Enquiry Form</h2>
-                <p className="text-xs text-dark-text/75 leading-relaxed">
-                  Please complete the form fields below. Our admissions officer will review the details and contact you shortly.
+            <div id="enquiry" className="lg:col-span-7 bg-gradient-to-b from-white via-[#FCF7FC] to-[#FDF2F8] p-8 sm:p-10 rounded-2xl border border-pink-200/80 shadow-xl shadow-purple-900/5 text-left space-y-6 scroll-mt-24">
+              <div className="space-y-1.5 border-b border-pink-100 pb-4">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-100 text-[#7E22CE] text-[10px] font-extrabold uppercase tracking-widest">
+                  <Sparkles className="w-3 h-3 text-[#FF2A85]" />
+                  Admissions Open
+                </span>
+                <h2 className="text-2xl font-bold font-serif text-[#280544]">
+                  Admission Enquiry
+                </h2>
+                <p className="text-xs text-[#581C87]/80">
+                  Play School (Montessori Education) • Pre-KG • LKG • UKG (ICSE Syllabus)
                 </p>
               </div>
 
-              {success ? (
-                <div className="p-6 rounded-xl bg-pink-50 border border-pink-200 text-center space-y-3 pt-6 pb-6">
-                  <div className="w-10 h-10 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center mx-auto border border-pink-200">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-bold text-deep-forest font-sans uppercase">Enquiry Submitted!</h3>
-                  <p className="text-xs text-pink-700 max-w-sm mx-auto leading-relaxed">
-                    Thank you for submitting your enquiry. Our representative will contact you shortly.
-                  </p>
-                  <button
-                    onClick={() => setSuccess(false)}
-                    className="px-4 py-2 border border-pink-300 hover:bg-pink-100 bg-white text-pink-700 font-bold text-[10px] uppercase rounded-lg transition-all"
-                  >
-                    Submit Another
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleEnquirySubmit} className="space-y-4 text-left">
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-deep-forest uppercase tracking-wider">Parent Name</label>
-                      <input
-                        type="text"
-                        required
-                        value={parentName}
-                        onChange={(e) => setParentName(e.target.value)}
-                        placeholder="e.g. John Doe"
-                        className="w-full px-4 py-2.5 text-xs border border-pink-200 rounded-xl hover:border-pink-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-200/50 outline-none transition-all placeholder:text-dark-text/30"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-deep-forest uppercase tracking-wider">Student Name</label>
-                      <input
-                        type="text"
-                        required
-                        value={studentName}
-                        onChange={(e) => setStudentName(e.target.value)}
-                        placeholder="e.g. Sam Doe"
-                        className="w-full px-4 py-2.5 text-xs border border-pink-200 rounded-xl hover:border-pink-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-200/50 outline-none transition-all placeholder:text-dark-text/30"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-deep-forest uppercase tracking-wider">Intended Program</label>
-                      <select
-                        value={intendedProgram}
-                        onChange={(e) => setIntendedProgram(e.target.value)}
-                        className="w-full px-4 py-2.5 text-xs border border-pink-200 rounded-xl outline-none cursor-pointer focus:border-pink-500 focus:ring-2 focus:ring-pink-200/50 font-medium bg-white"
-                      >
-                        <option value="Play School (Montessori Education)">Play School (Montessori Education)</option>
-                        <option value="Pre-KG">Pre-KG</option>
-                        <option value="LKG">LKG</option>
-                        <option value="UKG">UKG</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-deep-forest uppercase tracking-wider">Email Address</label>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="parent@domain.com"
-                        className="w-full px-4 py-2.5 text-xs border border-pink-200 rounded-xl hover:border-pink-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-200/50 outline-none transition-all placeholder:text-dark-text/30"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-deep-forest uppercase tracking-wider">Phone number</label>
-                      <input
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="e.g. +91 XXXXX"
-                        className="w-full px-4 py-2.5 text-xs border border-pink-200 rounded-xl hover:border-pink-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-200/50 outline-none transition-all placeholder:text-dark-text/30"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-deep-forest uppercase tracking-wider">Detailed Message</label>
-                    <textarea
-                      rows={3}
-                      required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Enter details about your child and background..."
-                      className="w-full px-4 py-2.5 text-xs border border-pink-200 rounded-xl hover:border-pink-400 focus:border-pink-500 focus:ring-2 focus:ring-pink-200/50 outline-none transition-all resize-none placeholder:text-dark-text/30"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-full py-4 bg-gradient-pink-purple hover:opacity-95 text-white font-black uppercase text-xs rounded-xl tracking-wider shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:scale-[1.01] transition-all font-sans cursor-pointer flex items-center justify-center gap-2 border-0 active:scale-95 duration-200 shimmer-pink"
-                  >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin text-lime-accent" />
-                        <span>Sending enquiry...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-4 h-4 text-lime-accent" />
-                        <span>Submit Enquiry</span>
-                      </>
-                    )}
-                  </button>
-
-                </form>
-              )}
+              <EnquiryForm idPrefix="home" />
             </div>
 
           </div>

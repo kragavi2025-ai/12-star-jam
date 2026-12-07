@@ -2,6 +2,11 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  touch-action: pan-y;
 }
 
 :root {
@@ -252,6 +257,7 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  contain: layout style paint;
 }
 
 .sb-content {
@@ -262,43 +268,7 @@ body {
 .sb-rot {
   transform-origin: center;
   transform-box: fill-box;
-  animation: sb-spin 90s linear infinite;
-}
-
-.sb-rev {
-  animation-duration: 140s;
-  animation-direction: reverse;
-}
-
-@keyframes sb-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sb-rot {
-    animation: none;
-  }
-}
-
-.sb-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.sb-content {
-  position: relative;
-  z-index: 1;
-}
-
-.sb-rot {
-  transform-origin: center;
-  transform-box: fill-box;
+  will-change: transform;
   animation: sb-spin 90s linear infinite;
 }
 

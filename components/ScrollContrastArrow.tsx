@@ -79,19 +79,61 @@ export default function ScrollContrastArrow() {
     let totalLen = 0;
     let yMin = 0;
     let yMax = 0;
-    let lastW = 0;
-    let lastH = 0;
+    let containerTop = 0;
     let shownLen = 0;
     let initialized = false;
     let rafId = 0;
+
+    const updatePosition = () => {
+      rafId = 0;
+      if (totalLen <= 0) return;
+
+      const viewportCenterInContainer =
+        window.scrollY + window.innerHeight * 0.54 - containerTop;
+      const clampedY = Math.min(yMax, Math.max(yMin, viewportCenterInContainer));
+      const targetLen = findLengthAtY(trail, totalLen, clampedY);
+
+      if (!initialized || reduceMotion) {
+        shownLen = targetLen;
+        initialized = true;
+      } else {
+        shownLen = shownLen + (targetLen - shownLen) * 0.35;
+        const minY = Math.min(yMax, Math.max(yMin, clampedY - 18));
+        const maxY = Math.min(yMax, Math.max(yMin, clampedY + 18));
+        const currentY = trail.getPointAtLength(Math.min(totalLen, Math.max(0, shownLen))).y;
+        if (currentY < minY) {
+          shownLen = findLengthAtY(trail, totalLen, minY);
+        } else if (currentY > maxY) {
+          shownLen = findLengthAtY(trail, totalLen, maxY);
+        }
+      }
+
+      const len = Math.min(totalLen, Math.max(0, shownLen));
+      const pt = trail.getPointAtLength(len);
+      const ahead = trail.getPointAtLength(Math.min(totalLen, len + 2));
+      const behind = trail.getPointAtLength(Math.max(0, len - 2));
+      const ang = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI - TILT;
+
+      plane.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${ang})`);
+      trail.style.strokeDashoffset = `${totalLen - len}`;
+
+      if (!reduceMotion && Math.abs(targetLen - shownLen) >= 0.5) {
+        rafId = window.requestAnimationFrame(updatePosition);
+      }
+    };
+
+    const scheduleFrame = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updatePosition);
+      }
+    };
 
     const build = () => {
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (w <= 0 || h <= 0) return;
 
-      lastW = w;
-      lastH = h;
+      containerTop = container.getBoundingClientRect().top + window.scrollY;
 
       const { d, yStart, yEnd } = buildContinuousPath(w, h, window.innerHeight);
       yMin = yStart;
@@ -104,58 +146,22 @@ export default function ScrollContrastArrow() {
       grad.setAttribute('y1', '0');
       grad.setAttribute('x2', '0');
       grad.setAttribute('y2', `${h}`);
-    };
-
-    const frame = () => {
-      // Rebuild automatically if async content changed container height/width
-      if (container.clientWidth !== lastW || container.clientHeight !== lastH) {
-        build();
-      }
-
-      if (totalLen > 0) {
-        const containerTop = container.getBoundingClientRect().top + window.scrollY;
-        const viewportCenterInContainer =
-          window.scrollY + window.innerHeight * 0.54 - containerTop;
-        const clampedY = Math.min(yMax, Math.max(yMin, viewportCenterInContainer));
-        const targetLen = findLengthAtY(trail, totalLen, clampedY);
-
-        if (!initialized || reduceMotion) {
-          shownLen = targetLen;
-          initialized = true;
-        } else {
-          shownLen = shownLen + (targetLen - shownLen) * 0.35;
-          const minY = Math.min(yMax, Math.max(yMin, clampedY - 18));
-          const maxY = Math.min(yMax, Math.max(yMin, clampedY + 18));
-          const currentY = trail.getPointAtLength(Math.min(totalLen, Math.max(0, shownLen))).y;
-          if (currentY < minY) {
-            shownLen = findLengthAtY(trail, totalLen, minY);
-          } else if (currentY > maxY) {
-            shownLen = findLengthAtY(trail, totalLen, maxY);
-          }
-        }
-
-        const len = Math.min(totalLen, Math.max(0, shownLen));
-        const pt = trail.getPointAtLength(len);
-        const ahead = trail.getPointAtLength(Math.min(totalLen, len + 2));
-        const behind = trail.getPointAtLength(Math.max(0, len - 2));
-        const ang = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI - TILT;
-
-        plane.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${ang})`);
-        trail.style.strokeDashoffset = `${totalLen - len}`;
-      }
-      rafId = window.requestAnimationFrame(frame);
+      scheduleFrame();
     };
 
     build();
     const ro = new ResizeObserver(build);
     ro.observe(container);
+    window.addEventListener('scroll', scheduleFrame, { passive: true });
     window.addEventListener('resize', build, { passive: true });
-    rafId = window.requestAnimationFrame(frame);
 
     return () => {
       ro.disconnect();
+      window.removeEventListener('scroll', scheduleFrame);
       window.removeEventListener('resize', build);
-      window.cancelAnimationFrame(rafId);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, [pathname]);
 

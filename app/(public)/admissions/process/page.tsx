@@ -135,45 +135,6 @@ export default function AdmissionProcessPage() {
       </div>
       </SectionBg>
 
-      {/* Official Google Admission Form */}
-      <SectionBg variant="corner-bl" tone="lavender" className="py-16">
-      <div id="admission-google-form" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 scroll-mt-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pink-100 text-[#7E22CE] text-[10px] font-extrabold uppercase tracking-widest">
-              Online Application
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-deep-forest">
-              Official Admission Form
-            </h2>
-            <p className="text-xs sm:text-sm text-dark-text/75">
-              Complete the official admission application form below or open it in a new tab.
-            </p>
-          </div>
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdgVV9sZcSvhyuxtGivHr0UD1XYtca98si3vHufu5XUY6D1YQ/viewform?usp=publish-editor"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-[#7E22CE] via-[#C026D3] to-[#FF2A85] shadow-md shadow-pink-500/25 hover:opacity-95 transition-opacity whitespace-nowrap self-start sm:self-auto"
-          >
-            <span>Open Form in New Tab</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-
-        <div className="bg-white rounded-3xl border border-pink-200/80 shadow-xl shadow-purple-900/5 overflow-hidden">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSdgVV9sZcSvhyuxtGivHr0UD1XYtca98si3vHufu5XUY6D1YQ/viewform?embedded=true"
-            title="12 * JAM School PRV LTD Official Admission Form"
-            className="w-full min-h-[780px] border-0"
-            loading="lazy"
-          >
-            Loading…
-          </iframe>
-        </div>
-      </div>
-      </SectionBg>
-
       {/* Grid containing Contact Details & Form */}
       <SectionBg variant="arcs" tone="white" className="py-16">
       <div id="enquiry" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

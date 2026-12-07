@@ -778,24 +778,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSdgVV9sZcSvhyuxtGivHr0UD1XYtca98si3vHufu5XUY6D1YQ/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-[#7E22CE] via-[#C026D3] to-[#FF2A85] shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:scale-105 active:scale-95 transition-all duration-200"
-            >
-              <span>Fill Admission Form</span>
-              <span>&rarr;</span>
-            </a>
-            <a
-              href="/admissions/process#admission-google-form"
-              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-deep-forest bg-white border border-pink-200 hover:border-pink-400 hover:bg-pink-50 transition-all duration-200"
-            >
-              Open Embedded Form
-            </a>
-          </div>
         </section>
       </SectionBg>
 

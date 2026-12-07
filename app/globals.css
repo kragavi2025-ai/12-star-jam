@@ -5,58 +5,87 @@ html {
 }
 
 :root {
-  --background: #FCF7FC; /* Crisp luminous pink-lavender canvas */
-  --foreground: #180327; /* Deep midnight purple text */
+  --background: #FCF7FC;
+  /* Crisp luminous pink-lavender canvas */
+  --foreground: #180327;
+  /* Deep midnight purple text */
 }
 
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
-  /* Overriding fonts to load Playfair Display on Outfit and Inter on standard sans */
-  --font-outfit: var(--font-playfair);
+
+  /* Clean modern display font for subpages (Outfit) alongside Playfair Display & Inter */
+  --font-outfit: var(--font-outfit-sans);
   --font-sans: var(--font-inter);
 
   /* High-Contrast Pink & Purple Color Theme mappings */
-  --color-deep-forest: #280544; /* Imperial Midnight Plum */
-  --color-dark-green: #150225;  /* Obsidian Purple */
-  --color-medium-green: #7E22CE; /* Vibrant Royal Purple */
-  --color-fresh-green: #D946EF; /* Vivid Fuchsia */
-  --color-light-sage: #F5DBF8;  /* Soft Pastel Lilac */
-  --color-lime-accent: #FF2A85; /* Electric Hot Pink */
-  --color-cream: #FFFFFF;      /* Clean White Card Surface */
-  --color-warm-cream: #FBF0FB; /* Soft Blush Lilac Canvas */
-  --color-gold: #EC4899;       /* Radiant Hot Pink */
-  --color-dark-text: #1E042E;   /* Deep high-contrast purple-black text */
+  --color-deep-forest: #280544;
+  /* Imperial Midnight Plum */
+  --color-dark-green: #150225;
+  /* Obsidian Purple */
+  --color-medium-green: #7E22CE;
+  /* Vibrant Royal Purple */
+  --color-fresh-green: #D946EF;
+  /* Vivid Fuchsia */
+  --color-light-sage: #F5DBF8;
+  /* Soft Pastel Lilac */
+  --color-lime-accent: #FF2A85;
+  /* Electric Hot Pink */
+  --color-cream: #FFFFFF;
+  /* Clean White Card Surface */
+  --color-warm-cream: #FBF0FB;
+  /* Soft Blush Lilac Canvas */
+  --color-gold: #EC4899;
+  /* Radiant Hot Pink */
+  --color-dark-text: #1E042E;
+  /* Deep high-contrast purple-black text */
 
-  --color-slate-50: #FAF2FB;   /* Soft pink-lavender surface */
-  --color-slate-100: #F5DFF8;  /* Muted contrast lilac */
-  --color-slate-200: #EBC7F0;  /* Soft lilac reflection */
-  --color-slate-300: #D89FE0;  /* Purple-pink borders */
-  --color-slate-400: #A85CB5;  /* Secondary text purple */
-  --color-slate-500: #7E22CE;  /* Vibrant Royal Purple */
-  --color-slate-550: #6B21A8;  /* Rich Purple */
-  --color-slate-600: #581C87;  /* Deep Violet */
-  --color-slate-650: #D946EF;  /* Vivid Fuchsia */
-  --color-slate-700: #3B0764;  /* Royal Plum */
-  --color-slate-800: #280544;  /* Imperial Midnight Plum */
-  --color-slate-850: #200336;  /* Dark Plum */
-  --color-slate-900: #1A032C;  /* Dark Obsidian Plum */
-  --color-slate-950: #120120;  /* Deepest Night Plum */
-  
+  --color-slate-50: #FAF2FB;
+  /* Soft pink-lavender surface */
+  --color-slate-100: #F5DFF8;
+  /* Muted contrast lilac */
+  --color-slate-200: #EBC7F0;
+  /* Soft lilac reflection */
+  --color-slate-300: #D89FE0;
+  /* Purple-pink borders */
+  --color-slate-400: #A85CB5;
+  /* Secondary text purple */
+  --color-slate-500: #4A325C;
+  /* Readable muted plum for subpage subtitles */
+  --color-slate-550: #3E2650;
+  /* Rich Plum */
+  --color-slate-600: #331B45;
+  /* Deep Plum body text */
+  --color-slate-650: #291339;
+  /* High-contrast readable body text */
+  --color-slate-700: #3B0764;
+  /* Royal Plum */
+  --color-slate-800: #280544;
+  /* Imperial Midnight Plum */
+  --color-slate-850: #200336;
+  /* Dark Plum */
+  --color-slate-900: #1A032C;
+  /* Dark Obsidian Plum */
+  --color-slate-950: #120120;
+  /* Deepest Night Plum */
+
   --color-amber-50: #FDF2F8;
   --color-amber-100: #FCE7F3;
   --color-amber-200: #FBCFE8;
   --color-amber-400: #F472B6;
-  --color-amber-500: #EC4899;  /* Radiant Hot Pink */
-  --color-amber-600: #DB2777;  /* Vivid Magenta */
+  --color-amber-500: #EC4899;
+  /* Radiant Hot Pink */
+  --color-amber-600: #DB2777;
+  /* Vivid Magenta */
   --color-amber-700: #BE185D;
   --color-amber-800: #9D174D;
   --color-amber-900: #831843;
-  
+
   --color-lime-100: #FDF2F8;
   --color-lime-400: #FF69B4;
-  --color-lime-500: #FF2A85;   /* Electric Neon Pink Accent */
+  --color-lime-500: #FF2A85;
+  /* Electric Neon Pink Accent */
   --color-lime-600: #E11D74;
 }
 
@@ -98,6 +127,7 @@ body {
   position: relative;
   overflow: hidden;
 }
+
 .shimmer-gold::after,
 .shimmer-pink::after {
   content: '';
@@ -106,18 +136,92 @@ body {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(
-    45deg,
-    transparent 45%,
-    rgba(255, 255, 255, 0.25) 50%,
-    transparent 55%
-  );
+  background: linear-gradient(45deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.25) 50%,
+      transparent 55%);
   transform: rotate(45deg);
   transition: transform 0.6s ease;
 }
+
 .shimmer-gold:hover::after,
 .shimmer-pink:hover::after {
   transform: translate(30%, 30%) rotate(45deg);
+}
+
+/* Continuous high-shine sweep + left-to-right arrow glide for CTA buttons */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes arrow-glide {
+
+  0%,
+  100% {
+    transform: translateX(-2px);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes cta-glow {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+    filter: brightness(1.12) saturate(1.3) drop-shadow(0 0 12px rgba(255, 42, 133, 0.7));
+    box-shadow: 0 8px 28px -2px rgba(255, 42, 133, 0.65), 0 0 24px rgba(217, 70, 239, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  }
+
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(1.24) saturate(1.45) drop-shadow(0 0 22px rgba(255, 42, 133, 0.95));
+    box-shadow: 0 12px 38px 0px rgba(255, 42, 133, 0.85), 0 0 36px rgba(217, 70, 239, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+}
+
+.cta-shine-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #ff2a85 0%, #f43f8e 28%, #e838f5 60%, #a855f7 85%, #ff2a85 100%);
+  background-size: 200% 200%;
+  animation: cta-glow 2s ease-in-out infinite;
+}
+
+.cta-shine-btn:hover {
+  filter: brightness(1.28) saturate(1.5) drop-shadow(0 0 26px rgba(255, 42, 133, 1));
+}
+
+.cta-shine-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.25) 25%,
+      rgba(255, 255, 255, 0.88) 50%,
+      rgba(255, 255, 255, 0.25) 75%,
+      transparent 100%);
+  animation: shine-sweep 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cta-arrow-glide {
+  animation: arrow-glide 1.3s ease-in-out infinite;
 }
 
 /* Gradient Utility Classes */
@@ -133,4 +237,84 @@ body {
   background: linear-gradient(135deg, #EC4899 0%, #7E22CE 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+
+.sb-root {
+  position: relative;
+  overflow: hidden;
+}
+
+.sb-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sb-content {
+  position: relative;
+  z-index: 10;
+}
+
+.sb-rot {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: sb-spin 90s linear infinite;
+}
+
+.sb-rev {
+  animation-duration: 140s;
+  animation-direction: reverse;
+}
+
+@keyframes sb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-rot {
+    animation: none;
+  }
+}
+
+.sb-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sb-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sb-rot {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: sb-spin 90s linear infinite;
+}
+
+.sb-rev {
+  animation-duration: 140s;
+  animation-direction: reverse;
+}
+
+@keyframes sb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-rot {
+    animation: none;
+  }
 }

@@ -1,13 +1,18 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Star, ChevronDown } from 'lucide-react';
+import { Sparkles, Star, ChevronDown, ArrowRight } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-[92vh] flex items-center justify-center bg-cream text-dark-text overflow-hidden pt-32 pb-16 px-4 sm:px-6 lg:px-8 star-pattern">
+    <section id="hero" className="relative min-h-[84vh] flex items-center justify-center text-dark-text overflow-hidden pt-10 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
+      {/* Soft pastel pink & purple ambient glows */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pink-200/35 blur-3xl pointer-events-none z-0" />
+      <div className="absolute -bottom-24 right-0 w-[28rem] h-[28rem] rounded-full bg-purple-200/35 blur-3xl pointer-events-none z-0" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-fuchsia-100/40 blur-3xl pointer-events-none z-0" />
+
       {/* Decorative celestial background sparkles */}
-      <div className="absolute top-12 right-12 w-32 h-32 opacity-25 pointer-events-none z-0">
+      <div className="absolute top-12 right-12 w-32 h-32 opacity-30 pointer-events-none z-0">
         <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-pink-500">
           <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 3" />
           <path d="M50 10 L52 48 L90 50 L52 52 L50 90 L48 52 L10 50 L48 48 Z" fill="currentColor" fillOpacity="0.08" />
@@ -43,10 +48,12 @@ export default function Hero() {
 
           <div className="flex flex-wrap gap-4 pt-2">
             <a
-              href="#about"
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-xs font-black uppercase tracking-widest text-white bg-gradient-pink-purple hover:opacity-95 shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:scale-105 transition-all active:scale-95 duration-200 shimmer-pink"
+              href="#enquiry"
+              className="cta-shine-btn group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-xs font-black uppercase tracking-widest text-white border-2 border-white/70 ring-2 ring-pink-300/60 hover:scale-105 transition-transform active:scale-95 duration-200"
             >
-              Discover More
+              <Sparkles className="w-4 h-4 text-yellow-200 animate-pulse relative z-10 drop-shadow" />
+              <span className="relative z-10 drop-shadow-sm">Enquiry Now</span>
+              <ArrowRight className="w-4 h-4 text-white cta-arrow-glide relative z-10 drop-shadow" />
             </a>
             <a
               href="#contact"

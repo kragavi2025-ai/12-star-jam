@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { MapPin, Phone, Mail, Clock, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import SectionBg from '@/components/SectionBg';
 
 export default function ContactPage() {
   const [parentName, setParentName] = useState('');
@@ -61,21 +62,24 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-16 space-y-20 font-sans">
+    <div className="font-sans">
 
       {/* Editorial Title */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
+      <SectionBg variant="corner-tr" tone="pink" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-amber-600">Connect With Us</span>
         <h1 className="text-4xl sm:text-5xl font-black font-outfit uppercase tracking-tight text-slate-900 leading-none">
           Contact & Enquiries
         </h1>
         <p className="text-slate-500 text-sm max-w-2xl font-normal">
-          Have query questions regarding school admissions processes or camp walks? Reach 12 Star Jam School, Chennai, daily and file enquiry packets.
+          Have query questions regarding school admissions processes or camp walks? Reach 12 * JAM School PRV LTD, Chennai, daily and file enquiry packets.
         </p>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Grid: Details & Form */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionBg variant="center" tone="blush" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
           {/* Details Column */}
@@ -96,7 +100,7 @@ export default function ContactPage() {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm font-outfit uppercase">Campus Location</h4>
                   <p className="text-xs text-slate-600 mt-1 leading-normal">
-                    12 Star Jam School, Chennai, Tamil Nadu - 600XXX
+                    12 * JAM School PRV LTD, Chennai, Tamil Nadu - 600XXX
                   </p>
                 </div>
               </div>
@@ -122,8 +126,8 @@ export default function ContactPage() {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm font-outfit uppercase">Email Address</h4>
                   <p className="text-xs mt-1 leading-normal text-slate-600">
-                    <a href="mailto:info@12starjamschool.edu.in" className="hover:text-amber-600 transition-colors block">info@12starjamschool.edu.in</a>
-                    <a href="mailto:reena.avijay@gmail.com" className="hover:text-amber-600 transition-colors">reena.avijay@gmail.com</a>
+                    
+                    <a href="mailto:info.12starjampvtltd@gmail.com" className="hover:text-amber-600 transition-colors">info.12starjampvtltd@gmail.com</a>
                   </p>
                 </div>
               </div>
@@ -207,7 +211,7 @@ export default function ContactPage() {
                       onChange={(e) => setIntendedGrade(e.target.value)}
                       className="w-full px-4 py-2 text-xs border border-slate-200 rounded-lg outline-none cursor-pointer focus:border-amber-500 font-medium"
                     >
-                      <option value="Play School">Play School</option>
+                      <option value="Play School (Montessori Education)">Play School (Montessori Education)</option>
                       <option value="Pre-KG">Pre-KG</option>
                       <option value="LKG">LKG</option>
                       <option value="UKG">UKG</option>
@@ -274,10 +278,12 @@ export default function ContactPage() {
           </div>
 
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Chennai Map Placeholder */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-left">
+      <SectionBg variant="corner-bl" tone="lavender" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-left">
         <h2 className="text-2xl font-extrabold text-slate-800 font-outfit uppercase">Our Chennai Location</h2>
         <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-205 shadow-sm bg-slate-100">
           {/* Map layout illustration placeholder */}
@@ -289,7 +295,8 @@ export default function ContactPage() {
             referrerPolicy="no-referrer-when-downgrade"
           ></iframe>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
     </div>
   );

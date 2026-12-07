@@ -14,7 +14,7 @@ export default function UKGPage() {
           <ArrowLeft className="w-4 h-4" />
           <span>Academics Overview</span>
         </Link>
-        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">UKG (4.5 - 5.5 Years)</span>
+        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">UKG (5 to 6 Years) • ICSE Syllabus</span>
       </div>
 
       {/* Header */}

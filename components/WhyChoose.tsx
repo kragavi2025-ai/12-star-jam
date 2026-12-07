@@ -28,7 +28,7 @@ export default function WhyChoose() {
   ];
 
   return (
-    <section id="about" className="py-20 bg-warm-cream max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative overflow-visible">
+    <section id="about" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative overflow-visible">
       {/* Decorative starry background elements */}
       <div className="absolute -left-12 top-1/4 w-28 h-28 text-purple-600/10 pointer-events-none select-none hidden lg:block z-0">
         <svg viewBox="0 0 100 100" fill="none" className="w-full h-full transform -rotate-45">

@@ -124,7 +124,7 @@ export default function SupabaseTestPage() {
               <div>
                 <h1 className="text-3xl font-serif font-bold tracking-tight">Supabase Connection Test</h1>
                 <p className="text-sm text-light-sage mt-1 font-sans">
-                  Diagnostic dashboard for connecting 12 Star Jam School to Supabase
+                  Diagnostic dashboard for connecting 12 * JAM School PRV LTD to Supabase
                 </p>
               </div>
             </div>

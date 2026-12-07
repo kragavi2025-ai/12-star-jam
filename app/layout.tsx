@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display, Outfit } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,8 +14,14 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit-sans",
+  subsets: ["latin"],
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: "12 Star Jam School | Chennai",
+  title: "12 * JAM School PRV LTD | Chennai",
   description: "A premium early childhood school in Chennai nurturing curiosity and inspiring growth in a safe, natural, and inspiring environment.",
   icons: {
     icon: "/images/logo/logo.jpeg",
@@ -28,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${outfit.variable}`}>
       <body className="min-h-screen bg-cream text-dark-text font-sans antialiased flex flex-col">
         {children}
       </body>

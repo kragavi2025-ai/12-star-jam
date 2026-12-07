@@ -14,7 +14,7 @@ export default function LKGPage() {
           <ArrowLeft className="w-4 h-4" />
           <span>Academics Overview</span>
         </Link>
-        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">LKG (3.5 - 4.5 Years)</span>
+        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">LKG (4 to 5 Years) • ICSE Syllabus</span>
       </div>
 
       {/* Header */}

@@ -33,21 +33,33 @@ export default function Footer() {
             <div className="block">
               <div>
                 <span className="block text-xl font-bold text-white font-serif uppercase tracking-wider">
-                  12 Star Jam School
+                  12 * JAM School PRV LTD
                 </span>
                 <span className="text-[10px] text-gold font-bold tracking-widest uppercase block mt-1">
-                  Play School
+                  Play School (Montessori Education) • ICSE Syllabus
                 </span>
               </div>
             </div>
             <p className="text-xs text-light-sage/90 max-w-sm leading-relaxed text-left">
-              At 12 Star Jam School, Chennai, we nurture young minds in a safe, natural and inspiring environment to help them become confident, compassionate and capable individuals.
+              At 12 * JAM School PRV LTD, Chennai, we nurture young minds in a safe, natural and inspiring environment to help them become confident, compassionate and capable individuals.
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <a href="#" className="p-2 rounded-lg bg-deep-forest hover:bg-medium-green text-white transition-colors" aria-label="Facebook">
+              <a
+                href="https://www.facebook.com/share/1EpH47sfAF/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-deep-forest hover:bg-medium-green text-white transition-colors"
+                aria-label="Facebook"
+              >
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="p-2 rounded-lg bg-deep-forest hover:bg-medium-green text-white transition-colors" aria-label="Instagram">
+              <a
+                href="https://www.instagram.com/12starjampvtltd?avpt=OG0wejBpeDk0a3hi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-deep-forest hover:bg-medium-green text-white transition-colors"
+                aria-label="Instagram"
+              >
                 <Instagram className="w-4 h-4" />
               </a>
               <a href="#" className="p-2 rounded-lg bg-deep-forest hover:bg-medium-green text-white transition-colors" aria-label="YouTube">
@@ -93,10 +105,10 @@ export default function Footer() {
                 <a href="#events" className="hover:text-lime-accent transition-colors">School Calendar</a>
               </li>
               <li>
-                <a href="#" className="hover:text-lime-accent transition-colors">Privacy Policy</a>
+                <Link href="/privacy-policy" className="hover:text-lime-accent transition-colors">Privacy Policy</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-lime-accent transition-colors">Terms & Conditions</a>
+                <Link href="/terms-and-conditions" className="hover:text-lime-accent transition-colors">Terms & Conditions</Link>
               </li>
               <li>
                 <Link href="/admin" className="hover:text-lime-accent transition-colors">Admin Login</Link>
@@ -113,16 +125,16 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
                 <span className="leading-tight">
-                  12 Star Jam School, Chennai, Tamil Nadu - 600XXX
+                  12 * JAM School PRV LTD, Chennai, Tamil Nadu - 600XXX
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-lime-accent transition-colors">+91 98765 43210</a>
+                <a href="tel:+917010585486" className="hover:text-lime-accent transition-colors">+91 70105 85486</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-                <a href="mailto:info@12starjamschool.edu.in" className="hover:text-lime-accent transition-colors break-all">info@12starjamschool.edu.in</a>
+                <a href="mailto:info.12starjampvtltd@gmail.com" className="hover:text-lime-accent transition-colors break-all">info.12starjampvtltd@gmail.com</a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
@@ -150,10 +162,10 @@ export default function Footer() {
       {/* Bottom Copyright & Legals */}
       <div className="bg-deep-forest/40 border-t border-medium-green/20 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-white/70">
-          <p>© 2024 12 Star Jam School, Chennai. All Rights Reserved.</p>
+          <p>© 2024 12 * JAM School PRV LTD, Chennai. All Rights Reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-lime-accent transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-lime-accent transition-colors">Terms & Conditions</a>
+            <Link href="/privacy-policy" className="hover:text-lime-accent transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-lime-accent transition-colors">Terms & Conditions</Link>
           </div>
         </div>
       </div>

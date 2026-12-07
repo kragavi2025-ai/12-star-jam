@@ -14,7 +14,7 @@ export default function PreKGPage() {
           <ArrowLeft className="w-4 h-4" />
           <span>Academics Overview</span>
         </Link>
-        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">Pre-KG (2.5 - 3.5 Years)</span>
+        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">Pre-KG (3 to 4 Years) • ICSE Syllabus</span>
       </div>
 
       {/* Header */}

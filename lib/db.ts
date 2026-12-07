@@ -1,19 +1,9 @@
-import { createClient } from '@supabase/supabase-js';
 import { SchoolEvent, SchoolNews, SchoolAnnouncement } from '../types';
+import { supabase as sharedSupabase, isSupabaseConfigured } from './supabaseClient';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+export { isSupabaseConfigured };
 
-export const isSupabaseConfigured = !!(
-  supabaseUrl && 
-  supabaseAnonKey && 
-  supabaseUrl !== 'https://your-project-id.supabase.co' && 
-  !supabaseUrl.includes('your-project-id')
-);
-
-export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+export const supabase = isSupabaseConfigured ? sharedSupabase : null;
 
 // ==========================================
 // DEMO / MOCK DATA FOR LOCAL FALLBACK

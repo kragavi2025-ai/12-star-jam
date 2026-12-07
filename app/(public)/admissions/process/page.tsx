@@ -4,11 +4,12 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabaseClient';
 import { ArrowLeft, MapPin, Phone, Mail, Clock, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import SectionBg from '@/components/SectionBg';
 
 export default function AdmissionProcessPage() {
   const [parentName, setParentName] = useState('');
   const [studentName, setStudentName] = useState('');
-  const [intendedGrade, setIntendedGrade] = useState('Play School');
+  const [intendedGrade, setIntendedGrade] = useState('Play School (Montessori Education)');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
@@ -42,7 +43,7 @@ export default function AdmissionProcessPage() {
       setSuccess(true);
       setParentName('');
       setStudentName('');
-      setIntendedGrade('Play School');
+      setIntendedGrade('Play School (Montessori Education)');
       setEmail('');
       setPhone('');
       setMessage('');
@@ -55,25 +56,29 @@ export default function AdmissionProcessPage() {
   };
 
   return (
-    <div className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 font-sans">
+    <div className="font-sans">
       
-      {/* Back to Home */}
+      {/* Back to Home + Header */}
+      <SectionBg variant="corner-tr" tone="pink" className="py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-600 hover:text-amber-800 transition-colors">
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Home</span>
       </Link>
 
-      {/* Header */}
-      <section className="text-left space-y-4">
+      <div className="text-left space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-amber-600">The Path to Entry</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit uppercase tracking-tight">Admission Process</h1>
         <p className="text-slate-500 text-sm max-w-2xl font-normal">
-          Follow our simple steps to register, walkthrough, evaluate and complete enrollments at 12 Star Jam School, Chennai.
+          Follow our simple steps to register, walkthrough, evaluate and complete enrollments at 12 * JAM School PRV LTD, Chennai.
         </p>
-      </section>
+      </div>
+      </div>
+      </SectionBg>
 
       {/* Step by Step Timeline */}
-      <section className="max-w-4xl mx-auto space-y-8 relative before:absolute before:inset-0 before:left-6 before:md:left-1/2 before:w-0.5 before:bg-slate-150 text-left pt-6 pb-6">
+      <SectionBg variant="center" tone="blush" className="py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8 relative before:absolute before:inset-0 before:left-6 before:md:left-1/2 before:w-0.5 before:bg-slate-150 text-left pt-6 pb-6">
         
         {/* Step 1 */}
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
@@ -127,10 +132,12 @@ export default function AdmissionProcessPage() {
           </div>
         </div>
 
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Grid containing Contact Details & Form */}
-      <section id="enquiry" className="pt-8 border-t border-slate-100">
+      <SectionBg variant="corner-bl" tone="lavender" className="py-16">
+      <div id="enquiry" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Contact Details */}
@@ -151,7 +158,7 @@ export default function AdmissionProcessPage() {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm font-outfit uppercase">School Address</h4>
                   <p className="text-xs text-slate-600 mt-1 leading-normal">
-                    12 Star Jam School, Chennai, Tamil Nadu - 600XXX
+                    12 * JAM School PRV LTD, Chennai, Tamil Nadu - 600XXX
                   </p>
                 </div>
               </div>
@@ -177,8 +184,8 @@ export default function AdmissionProcessPage() {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm font-outfit uppercase">Email Address</h4>
                   <p className="text-xs mt-1 leading-normal text-slate-600 font-medium">
-                    <a href="mailto:info@12starjamschool.edu.in" className="hover:text-amber-600 transition-colors block">info@12starjamschool.edu.in</a>
-                    <a href="mailto:reena.avijay@gmail.com" className="hover:text-amber-600 transition-colors">reena.avijay@gmail.com</a>
+                    
+                    <a href="mailto:info.12starjampvtltd@gmail.com" className="hover:text-amber-600 transition-colors">info.12starjampvtltd@gmail.com</a>
                   </p>
                 </div>
               </div>
@@ -260,7 +267,7 @@ export default function AdmissionProcessPage() {
                       onChange={(e) => setIntendedGrade(e.target.value)}
                       className="w-full px-4 py-2 text-xs border border-slate-200 rounded-lg outline-none cursor-pointer focus:border-amber-500 font-medium"
                     >
-                      <option value="Play School">Play School</option>
+                      <option value="Play School (Montessori Education)">Play School (Montessori Education)</option>
                       <option value="Pre-KG">Pre-KG</option>
                       <option value="LKG">LKG</option>
                       <option value="UKG">UKG</option>
@@ -325,10 +332,12 @@ export default function AdmissionProcessPage() {
             )}
           </div>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Maps Widget */}
-      <section className="space-y-4 text-left border-t border-slate-100 pt-8">
+      <SectionBg variant="arcs" tone="white" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-left">
         <h2 className="text-2xl font-extrabold text-slate-800 font-outfit uppercase">Our Chennai Location</h2>
         <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
           <iframe
@@ -339,7 +348,8 @@ export default function AdmissionProcessPage() {
             referrerPolicy="no-referrer-when-downgrade"
           ></iframe>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
     </div>
   );

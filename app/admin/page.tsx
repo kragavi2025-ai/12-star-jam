@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { isSupabaseConfigured, supabase } from '@/lib/supabaseClient';
 import { dbService } from '@/lib/db';
-import { SchoolEvent, SchoolNews, SchoolAnnouncement } from '@/types';
-import { Shield, LogOut, Plus, Trash2, Edit3, Calendar, Bell, Newspaper, Image, Loader2 } from 'lucide-react';
+import { SchoolEvent, SchoolNews, SchoolAnnouncement, SchoolCourse, SchoolExtracurricularActivity } from '@/types';
+import { Shield, LogOut, Plus, Trash2, Edit3, Calendar, Bell, Newspaper, Image, GraduationCap, Sparkles, Loader2 } from 'lucide-react';
 
-type TabType = 'events' | 'news' | 'announcements' | 'gallery';
+type TabType = 'events' | 'news' | 'announcements' | 'gallery' | 'courses' | 'extracurricular';
 
 interface GalleryItem {
   id: string;
@@ -41,6 +41,8 @@ export default function AdminDashboardPage() {
   const [news, setNews] = useState<SchoolNews[]>([]);
   const [announcements, setAnnouncements] = useState<SchoolAnnouncement[]>([]);
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
+  const [courses, setCourses] = useState<SchoolCourse[]>([]);
+  const [extracurriculars, setExtracurriculars] = useState<SchoolExtracurricularActivity[]>([]);
 
   // Create form state
   const [editId, setEditId] = useState<string | null>(null);
@@ -57,6 +59,9 @@ export default function AdminDashboardPage() {
   const [link, setLink] = useState('');
   const [status, setStatus] = useState<'draft' | 'published'>('published');
   const [important, setImportant] = useState(false);
+  const [ageGroup, setAgeGroup] = useState('');
+  const [duration, setDuration] = useState('');
+  const [sortOrder, setSortOrder] = useState(0);
 
   // File upload state for Gallery
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -192,6 +197,44 @@ export default function AdminDashboardPage() {
               }
             }
           }
+        } else if (activeTab === 'courses') {
+          if (isSupabaseConfigured && supabase) {
+            const { data, error } = await supabase
+              .from('courses')
+              .select('*')
+              .order('sort_order', { ascending: true })
+              .order('created_at', { ascending: true });
+
+            if (error) {
+              if (error.code === '42P01' || error.code === 'PGRST205' || error.message?.includes('schema cache')) {
+                setFormError('The "courses" table is not created in your Supabase project yet. Run the courses SQL from supabase_schema.sql in Supabase SQL Editor.');
+                setCourses([]);
+              } else {
+                throw error;
+              }
+            } else {
+              setCourses((data || []) as SchoolCourse[]);
+            }
+          }
+        } else if (activeTab === 'extracurricular') {
+          if (isSupabaseConfigured && supabase) {
+            const { data, error } = await supabase
+              .from('extracurricular_activities')
+              .select('*')
+              .order('sort_order', { ascending: true })
+              .order('created_at', { ascending: false });
+
+            if (error) {
+              if (error.code === '42P01' || error.code === 'PGRST205' || error.message?.includes('schema cache')) {
+                setFormError('The "extracurricular_activities" table is not created in your Supabase project yet. Run the SQL in Supabase SQL Editor.');
+                setExtracurriculars([]);
+              } else {
+                throw error;
+              }
+            } else {
+              setExtracurriculars((data || []) as SchoolExtracurricularActivity[]);
+            }
+          }
         }
       } catch (err) {
         console.error('Failed to load dashboard data', err);
@@ -225,6 +268,9 @@ export default function AdminDashboardPage() {
     setLink('');
     setStatus('published');
     setImportant(false);
+    setAgeGroup('');
+    setDuration('');
+    setSortOrder(activeTab === 'extracurricular' ? extracurriculars.length + 1 : courses.length + 1);
     setImageFile(null);
     setFormError('');
     setFormSuccess('');
@@ -233,7 +279,7 @@ export default function AdminDashboardPage() {
 
   const startEdit = (item: any) => {
     setEditId(item.id);
-    setTitle(item.title);
+    setTitle(item.title || item.heading || '');
     setDesc(item.description || item.content || item.summary || '');
     setDate(item.date || item.published_date || item.publish_date || new Date().toISOString().split('T')[0]);
     setLoc(item.location || '');
@@ -243,6 +289,9 @@ export default function AdminDashboardPage() {
     setLink(item.link || '');
     setStatus(item.status || 'published');
     setImportant(item.important || false);
+    setAgeGroup(item.age_group || '');
+    setDuration(item.duration || '');
+    setSortOrder(typeof item.sort_order === 'number' ? item.sort_order : 0);
     setImageFile(null);
     setFormError('');
     setFormSuccess('');
@@ -371,6 +420,52 @@ export default function AdminDashboardPage() {
           const filtered = gallery.filter(g => g.id !== id);
           localStorage.setItem(key, JSON.stringify(filtered));
           setGallery(filtered);
+        }
+      } else if (activeTab === 'courses') {
+        if (isSupabaseConfigured && supabase) {
+          const item = courses.find(c => c.id === id);
+          if (item && item.image_url && item.image_url.includes('/school-media/')) {
+            try {
+              const parts = item.image_url.split('/school-media/');
+              if (parts.length > 1) {
+                const storagePath = decodeURIComponent(parts[1]);
+                await supabase.storage.from('school-media').remove([storagePath]);
+              }
+            } catch (storageErr) {
+              console.error('Failed to delete course storage file:', storageErr);
+            }
+          }
+
+          const { error: dbError } = await supabase
+            .from('courses')
+            .delete()
+            .eq('id', id);
+
+          if (dbError) throw dbError;
+          setCourses(courses.filter(c => c.id !== id));
+        }
+      } else if (activeTab === 'extracurricular') {
+        if (isSupabaseConfigured && supabase) {
+          const item = extracurriculars.find(a => a.id === id);
+          if (item && item.image_url && item.image_url.includes('/school-media/')) {
+            try {
+              const parts = item.image_url.split('/school-media/');
+              if (parts.length > 1) {
+                const storagePath = decodeURIComponent(parts[1]);
+                await supabase.storage.from('school-media').remove([storagePath]);
+              }
+            } catch (storageErr) {
+              console.error('Failed to delete extracurricular storage file:', storageErr);
+            }
+          }
+
+          const { error: dbError } = await supabase
+            .from('extracurricular_activities')
+            .delete()
+            .eq('id', id);
+
+          if (dbError) throw dbError;
+          setExtracurriculars(extracurriculars.filter(a => a.id !== id));
         }
       }
     } catch (err: any) {
@@ -703,6 +798,166 @@ export default function AdminDashboardPage() {
           localStorage.setItem('jam_gallery', JSON.stringify(itemsList));
           setGallery(itemsList);
         }
+      } else if (activeTab === 'courses') {
+        if (!title.trim()) throw new Error('Course Title is required.');
+        if (!ageGroup.trim()) throw new Error('Age Group is required.');
+        if (!desc.trim()) throw new Error('Course Description is required.');
+
+        if (isSupabaseConfigured && supabase) {
+          let finalImageUrl = imageUrl || '/images/program-toddler.jpg';
+
+          if (imageFile) {
+            const fileExt = imageFile.name.split('.').pop();
+            const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+            const filePath = `courses/${fileName}`;
+
+            const { error: uploadError } = await supabase.storage
+              .from('school-media')
+              .upload(filePath, imageFile, {
+                cacheControl: '3600',
+                upsert: false
+              });
+
+            if (uploadError) throw uploadError;
+
+            const { data: { publicUrl } } = supabase.storage
+              .from('school-media')
+              .getPublicUrl(filePath);
+
+            finalImageUrl = publicUrl;
+          }
+
+          const coursePayload = {
+            title: title.trim(),
+            age_group: ageGroup.trim(),
+            duration: duration.trim(),
+            description: desc.trim(),
+            image_url: finalImageUrl,
+            status,
+            sort_order: Number(sortOrder) || 0,
+          };
+
+          if (editId) {
+            const { data: updatedRows, error: dbError } = await supabase
+              .from('courses')
+              .update(coursePayload)
+              .eq('id', editId)
+              .select('*');
+
+            if (dbError) {
+              if (dbError.code === '42P01' || dbError.code === 'PGRST205' || dbError.message?.includes('schema cache')) {
+                throw new Error('The "courses" table does not exist in your active Supabase project yet. Please run the SQL from supabase_schema.sql in your Supabase SQL Editor first.');
+              }
+              throw dbError;
+            }
+            if (updatedRows && updatedRows[0]) {
+              setCourses(courses.map(c => (c.id === editId ? (updatedRows[0] as SchoolCourse) : c)));
+            }
+          } else {
+            const { data: insertedRows, error: dbError } = await supabase
+              .from('courses')
+              .insert([coursePayload])
+              .select('*');
+
+            if (dbError) {
+              if (dbError.code === '42P01' || dbError.code === 'PGRST205' || dbError.message?.includes('schema cache')) {
+                throw new Error('The "courses" table does not exist in your active Supabase project yet. Please run the SQL from supabase_schema.sql in your Supabase SQL Editor first.');
+              }
+              throw dbError;
+            }
+            if (insertedRows && insertedRows[0]) {
+              setCourses([...courses, insertedRows[0] as SchoolCourse]);
+            }
+          }
+        }
+      } else if (activeTab === 'extracurricular') {
+        if (!title.trim()) throw new Error('Heading is required.');
+        if (!desc.trim()) throw new Error('Description is required.');
+        if (!editId && !imageFile && !imageUrl.trim()) {
+          throw new Error('Please upload a photo.');
+        }
+
+        if (isSupabaseConfigured && supabase) {
+          let finalImageUrl = imageUrl || '/images/outdoor-learning.jpg';
+
+          if (imageFile) {
+            const fileExt = imageFile.name.split('.').pop();
+            const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+            const filePath = `extracurricular/${fileName}`;
+
+            const { error: uploadError } = await supabase.storage
+              .from('school-media')
+              .upload(filePath, imageFile, {
+                cacheControl: '3600',
+                upsert: false
+              });
+
+            if (uploadError) throw uploadError;
+
+            const { data: { publicUrl } } = supabase.storage
+              .from('school-media')
+              .getPublicUrl(filePath);
+
+            finalImageUrl = publicUrl;
+          }
+
+          const activityPayload = {
+            heading: title.trim(),
+            description: desc.trim(),
+            image_url: finalImageUrl,
+            status,
+            sort_order: Number(sortOrder) || 0,
+          };
+
+          if (editId) {
+            if (imageFile && imageUrl && imageUrl.includes('/school-media/')) {
+              try {
+                const parts = imageUrl.split('/school-media/');
+                if (parts.length > 1) {
+                  const storagePath = decodeURIComponent(parts[1]);
+                  if (storagePath.startsWith('extracurricular/')) {
+                    await supabase.storage.from('school-media').remove([storagePath]);
+                  }
+                }
+              } catch (storageErr) {
+                console.error('Failed to delete old extracurricular image:', storageErr);
+              }
+            }
+
+            const { data: updatedRows, error: dbError } = await supabase
+              .from('extracurricular_activities')
+              .update(activityPayload)
+              .eq('id', editId)
+              .select('*');
+
+            if (dbError) {
+              if (dbError.code === '42P01' || dbError.code === 'PGRST205' || dbError.message?.includes('schema cache')) {
+                throw new Error('The "extracurricular_activities" table does not exist in Supabase yet. Run the SQL in Supabase SQL Editor first.');
+              }
+              throw dbError;
+            }
+            if (updatedRows && updatedRows[0]) {
+              setExtracurriculars(
+                extracurriculars.map(a => (a.id === editId ? (updatedRows[0] as SchoolExtracurricularActivity) : a))
+              );
+            }
+          } else {
+            const { data: insertedRows, error: dbError } = await supabase
+              .from('extracurricular_activities')
+              .insert([activityPayload])
+              .select('*');
+
+            if (dbError) {
+              if (dbError.code === '42P01' || dbError.code === 'PGRST205' || dbError.message?.includes('schema cache')) {
+                throw new Error('The "extracurricular_activities" table does not exist in Supabase yet. Run the SQL in Supabase SQL Editor first.');
+              }
+              throw dbError;
+            }
+            if (insertedRows && insertedRows[0]) {
+              setExtracurriculars([insertedRows[0] as SchoolExtracurricularActivity, ...extracurriculars]);
+            }
+          }
+        }
       }
 
       setFormSuccess('Saved successfully!');
@@ -792,6 +1047,26 @@ export default function AdminDashboardPage() {
               <Image className="w-4 h-4" />
               <span>Gallery</span>
             </button>
+
+            <button
+              onClick={() => setActiveTab('courses')}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-0 cursor-pointer transition-all flex-shrink-0 ${
+                activeTab === 'courses' ? 'bg-amber-500 text-slate-950 shadow-md' : 'bg-transparent text-slate-400 hover:text-white'
+              }`}
+            >
+              <GraduationCap className="w-4 h-4" />
+              <span>Courses</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('extracurricular')}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 border-0 cursor-pointer transition-all flex-shrink-0 ${
+                activeTab === 'extracurricular' ? 'bg-amber-500 text-slate-950 shadow-md' : 'bg-transparent text-slate-400 hover:text-white'
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Extracurricular</span>
+            </button>
           </nav>
         </div>
 
@@ -878,7 +1153,7 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {activeTab !== 'gallery' && (
+              {activeTab !== 'gallery' && activeTab !== 'courses' && activeTab !== 'extracurricular' && (
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
                     {activeTab === 'news' || activeTab === 'announcements' ? 'Published Date' : 'Scheduled Date'}
@@ -891,6 +1166,55 @@ export default function AdminDashboardPage() {
                     className="w-full px-4 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg outline-none text-white focus:border-amber-500 cursor-pointer"
                   />
                 </div>
+              )}
+
+              {activeTab === 'extracurricular' && (
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Display Order</label>
+                  <input
+                    type="number"
+                    value={sortOrder}
+                    onChange={(e) => setSortOrder(Number(e.target.value))}
+                    className="w-full px-4 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg outline-none text-white focus:border-amber-500"
+                  />
+                </div>
+              )}
+
+              {activeTab === 'courses' && (
+                <>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Age Group</label>
+                    <input
+                      type="text"
+                      required
+                      value={ageGroup}
+                      onChange={(e) => setAgeGroup(e.target.value)}
+                      placeholder="e.g. 2.5 – 3.5 Years"
+                      className="w-full px-4 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg outline-none text-white focus:border-amber-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Duration / Timing</label>
+                    <input
+                      type="text"
+                      value={duration}
+                      onChange={(e) => setDuration(e.target.value)}
+                      placeholder="e.g. 3.5 Hours / Day"
+                      className="w-full px-4 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg outline-none text-white focus:border-amber-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Display Order</label>
+                    <input
+                      type="number"
+                      value={sortOrder}
+                      onChange={(e) => setSortOrder(Number(e.target.value))}
+                      className="w-full px-4 py-2 text-xs bg-slate-950 border border-slate-800 rounded-lg outline-none text-white focus:border-amber-500"
+                    />
+                  </div>
+                </>
               )}
 
               {activeTab === 'events' && (
@@ -933,7 +1257,7 @@ export default function AdminDashboardPage() {
                 </div>
               )}
 
-              {activeTab === 'gallery' || activeTab === 'news' || activeTab === 'events' || activeTab === 'announcements' ? (
+              {activeTab === 'gallery' || activeTab === 'news' || activeTab === 'events' || activeTab === 'announcements' || activeTab === 'courses' || activeTab === 'extracurricular' ? (
                 <div className="space-y-1.5 sm:col-span-3">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Image File (Choose File / Add File)</label>
                   <input
@@ -1165,11 +1489,81 @@ export default function AdminDashboardPage() {
                 </div>
               ))}
 
+              {/* Courses elements rows */}
+              {activeTab === 'courses' && courses.map((item) => (
+                <div key={item.id} className="p-5 border-b border-slate-900 flex justify-between items-center gap-6 flex-wrap md:flex-nowrap hover:bg-slate-900/50 transition-colors">
+                  <div className="space-y-1.5 flex gap-4 items-start">
+                    <div className="w-12 h-12 bg-slate-800 border border-slate-700 rounded-lg overflow-hidden flex-shrink-0">
+                      <img src={item.image_url || '/images/program-toddler.jpg'} alt={item.title} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="font-extrabold text-sm uppercase tracking-wide font-outfit">{item.title}</h4>
+                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${item.status === 'published' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-350 leading-normal max-w-xl">{item.description || 'No description provided.'}</p>
+                      <div className="flex flex-wrap gap-4 text-[9px] text-slate-450 uppercase tracking-widest font-bold mt-2">
+                        <span>Age: {item.age_group || 'N/A'}</span>
+                        {item.duration && <span>Duration: {item.duration}</span>}
+                        <span>Order: {item.sort_order}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 flex-shrink-0">
+                    <button onClick={() => startEdit(item)} className="px-3 py-1.5 border border-slate-800 hover:border-amber-500 text-slate-400 hover:text-white rounded-lg cursor-pointer bg-slate-900/80 transition-colors flex items-center gap-1.5 border-0">
+                      <Edit3 className="w-3.5 h-3.5 text-amber-500" />
+                      <span className="text-[10px] font-bold uppercase">Edit</span>
+                    </button>
+                    <button onClick={() => handleDelete(item.id)} className="px-3 py-1.5 border border-slate-800 hover:border-red-500 text-slate-400 hover:text-white rounded-lg cursor-pointer bg-slate-900/80 transition-colors flex items-center gap-1.5 border-0">
+                      <Trash2 className="w-3.5 h-3.5 text-red-500" />
+                      <span className="text-[10px] font-bold uppercase">Delete</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+
+              {/* Extracurricular Activities rows */}
+              {activeTab === 'extracurricular' && extracurriculars.map((item) => (
+                <div key={item.id} className="p-5 border-b border-slate-900 flex justify-between items-center gap-6 flex-wrap md:flex-nowrap hover:bg-slate-900/50 transition-colors">
+                  <div className="space-y-1.5 flex gap-4 items-start">
+                    <div className="w-14 h-14 bg-slate-800 border border-slate-700 rounded-lg overflow-hidden flex-shrink-0">
+                      <img src={item.image_url || '/images/outdoor-learning.jpg'} alt={item.heading} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="font-extrabold text-sm uppercase tracking-wide font-outfit">{item.heading}</h4>
+                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${item.status === 'published' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-350 leading-normal max-w-xl">{item.description || 'No description provided.'}</p>
+                      <div className="flex flex-wrap gap-4 text-[9px] text-slate-450 uppercase tracking-widest font-bold mt-2">
+                        <span>Order: {item.sort_order}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 flex-shrink-0">
+                    <button onClick={() => startEdit(item)} className="px-3 py-1.5 border border-slate-800 hover:border-amber-500 text-slate-400 hover:text-white rounded-lg cursor-pointer bg-slate-900/80 transition-colors flex items-center gap-1.5 border-0">
+                      <Edit3 className="w-3.5 h-3.5 text-amber-500" />
+                      <span className="text-[10px] font-bold uppercase">Edit</span>
+                    </button>
+                    <button onClick={() => handleDelete(item.id)} className="px-3 py-1.5 border border-slate-800 hover:border-red-500 text-slate-400 hover:text-white rounded-lg cursor-pointer bg-slate-900/80 transition-colors flex items-center gap-1.5 border-0">
+                      <Trash2 className="w-3.5 h-3.5 text-red-500" />
+                      <span className="text-[10px] font-bold uppercase">Delete</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+
               {/* Empty state */}
               {((activeTab === 'events' && events.length === 0) ||
                 (activeTab === 'news' && news.length === 0) ||
                 (activeTab === 'announcements' && announcements.length === 0) ||
-                (activeTab === 'gallery' && gallery.length === 0)) && (
+                (activeTab === 'gallery' && gallery.length === 0) ||
+                (activeTab === 'courses' && courses.length === 0) ||
+                (activeTab === 'extracurricular' && extracurriculars.length === 0)) && (
                 <div className="p-8 text-center text-xs text-slate-600 uppercase tracking-widest font-bold">
                   No records listed yet. Click "Create New" above to save your first record entries.
                 </div>

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone, Mail, ChevronDown, Facebook, Instagram, Youtube } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 
 interface DropdownItem {
   label: string;
@@ -60,7 +60,7 @@ export default function Header() {
       label: 'Academics',
       dropdown: [
         { label: 'Academic Overview', href: '/academics' },
-        { label: 'Play School', href: '/academics/pre-kg' },
+        { label: 'Play School (Montessori Education)', href: '/academics/pre-kg' },
         { label: 'Pre-KG', href: '/academics/lkg' },
         { label: 'LKG', href: '/academics/ukg' },
         { label: 'UKG', href: '/academics/kg-1' },
@@ -69,8 +69,8 @@ export default function Header() {
     {
       label: 'Admissions',
       dropdown: [
-        { label: 'Admissions Process', href: '/admissions/process' },
-        { label: 'Admission Enquiry', href: '/admissions/process#enquiry' },
+        { label: 'Admissions Process', href: '/#admissions' },
+        { label: 'Admission Enquiry', href: '/#enquiry' },
       ],
     },
     {
@@ -93,43 +93,7 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-sans shadow-md">
-      {/* 1. Top narrow utility bar in Dark forest green background */}
-      <div className="bg-deep-forest text-white text-[11px] font-bold py-2 px-4 border-b border-medium-green/30 z-50">
-        <div className="max-w-7xl mx-auto flex justify-between items-center sm:flex-row flex-col gap-2">
-          {/* Leftside note */}
-          <div className="hidden md:flex items-center gap-1.5 text-lime-accent">
-            <span>⭐</span>
-            <span className="tracking-wide">12 Star Jam School — Chennai</span>
-          </div>
-
-          {/* Main utility link */}
-          <div className="flex gap-5 sm:gap-6 items-center flex-wrap justify-center">
-            <a href="tel:+919876543210" className="hover:text-lime-accent transition-colors flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-gold" />
-              <span>+91 98765 43210</span>
-            </a>
-            <a href="mailto:info@12starjamschool.edu.in" className="hover:text-lime-accent transition-colors flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-gold" />
-              <span>info@12starjamschool.edu.in</span>
-            </a>
-          </div>
-
-          {/* Social Icons */}
-          <div className="flex gap-3 items-center">
-            <a href="#" className="hover:text-lime-accent transition-colors" aria-label="Facebook">
-              <Facebook className="w-3.5 h-3.5" />
-            </a>
-            <a href="#" className="hover:text-lime-accent transition-colors" aria-label="Instagram">
-              <Instagram className="w-3.5 h-3.5" />
-            </a>
-            <a href="#" className="hover:text-lime-accent transition-colors" aria-label="YouTube">
-              <Youtube className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main Navigation Bar - Light warm cream from reference image */}
+      {/* Main Navigation Bar - Light warm cream from reference image */}
       <div className={`bg-warm-cream/95 backdrop-blur-md transition-all duration-300 border-b border-light-sage/40 ${scrolled ? 'py-2.5 shadow' : 'py-3.5'
         }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -138,7 +102,7 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-3.5 group flex-shrink-0">
             <img
               src="/images/logo.png"
-              alt="12 Star Jam School Logo"
+              alt="12 * JAM School PRV LTD Logo"
               className="w-12 h-12 rounded-full object-contain border border-gold/40 shadow-sm"
               onError={(e) => {
                 // Fallback to jpeg logo if png is not loaded yet
@@ -147,10 +111,10 @@ export default function Header() {
             />
             <div className="flex flex-col text-left">
               <span className="text-base sm:text-lg font-black tracking-tight text-deep-forest font-serif uppercase leading-none group-hover:text-medium-green transition-colors">
-                12 Star
+                12 * JAM
               </span>
               <span className="text-[10px] text-dark-text font-bold uppercase tracking-wider mt-0.5 leading-none">
-                Jam School
+                School PRV LTD
               </span>
               <span className="text-[9px] text-gold font-bold tracking-widest uppercase mt-0.5 leading-none">
                 Chennai
@@ -210,7 +174,8 @@ export default function Header() {
               Admin Login
             </Link>
             <Link
-              href="/admissions/process"
+              href="/#enquiry"
+              onClick={(e) => handleScrollTo(e, '/#enquiry')}
               className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white bg-gradient-pink-purple hover:shadow-lg hover:shadow-pink-500/30 hover:scale-105 transition-all shadow-md active:scale-95 duration-200"
             >
               Admission
@@ -319,8 +284,14 @@ export default function Header() {
               Admin Login
             </Link>
             <Link
-              href="/admissions/process"
-              onClick={() => setIsOpen(false)}
+              href="/#enquiry"
+              onClick={(e) => {
+                if (pathname === '/') {
+                  handleScrollTo(e, '/#enquiry');
+                } else {
+                  setIsOpen(false);
+                }
+              }}
               className="mt-3 w-full inline-flex items-center justify-center py-3 rounded-full text-xs font-bold uppercase tracking-widest text-white bg-gradient-pink-purple shadow-md shadow-pink-500/20 hover:shadow-pink-500/30 transition-all font-outfit"
             >
               Admission

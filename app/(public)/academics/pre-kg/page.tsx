@@ -14,12 +14,12 @@ export default function PlaySchoolPage() {
           <ArrowLeft className="w-4 h-4" />
           <span>Academics Overview</span>
         </Link>
-        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">Play School (1.5 - 2.5 Years)</span>
+        <span className="px-3 py-1 bg-amber-500/10 text-amber-600 text-[10px] font-bold uppercase rounded-full">Play School (Montessori Education) • Age 2 to 3 Years • ICSE Syllabus</span>
       </div>
 
       {/* Header */}
       <div className="space-y-4">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit uppercase tracking-tight">Play School Program</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit uppercase tracking-tight">Play School (Montessori Education)</h1>
         <p className="text-slate-600 text-sm leading-relaxed">
           A gentle introduction to learning through sensory exploration, language, and structured social play.
         </p>

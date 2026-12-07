@@ -3,24 +3,28 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock, Heart, Award, CheckCircle } from 'lucide-react';
+import SectionBg from '@/components/SectionBg';
 
 export default function AcademicsPage() {
   return (
-    <div className="py-16 space-y-20 font-sans">
+    <div className="font-sans">
       
       {/* Page Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
+      <SectionBg variant="corner-tr" tone="pink" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-amber-600">Educational Pillars</span>
         <h1 className="text-4xl sm:text-5xl font-black font-outfit uppercase tracking-tight text-slate-900 leading-none">
           Academics Overview
         </h1>
         <p className="text-slate-500 text-sm max-w-2xl leading-relaxed">
-          A structured path of active learning, playful exploration, and warm guidance tailored for early years (Play School, Pre-KG, LKG, and UKG).
+          A structured path of active learning, playful exploration, and warm guidance tailored for early years (Play School (Montessori Education), Pre-KG, LKG, and UKG — ICSE Syllabus).
         </p>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Main Core Columns */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionBg variant="center" tone="blush" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6 text-left">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 font-outfit">
@@ -51,11 +55,13 @@ export default function AcademicsPage() {
             />
           </div>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Grade Stages overview */}
-      <section className="bg-slate-900 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
+      <SectionBg variant="corner-bl" tone="lavender" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-slate-900/95 text-white rounded-3xl p-8 sm:p-12 space-y-10 text-left shadow-xl">
           <div className="space-y-4 max-w-2xl">
             <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">Studying Path</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-outfit uppercase">Montessori Stages</h2>
@@ -66,10 +72,10 @@ export default function AcademicsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
             {[
-              { id: 'pre-kg', name: 'Play School', label: 'Play School Core' },
-              { id: 'lkg', name: 'Pre-KG', label: 'Pre-KG Study' },
-              { id: 'ukg', name: 'LKG', label: 'LKG Study' },
-              { id: 'kg-1', name: 'UKG', label: 'UKG Study' }
+              { id: 'pre-kg', name: 'Play School (Montessori Education)', label: 'Age 2 to 3 Years • ICSE Syllabus' },
+              { id: 'lkg', name: 'Pre-KG', label: '3 to 4 Years • ICSE Syllabus' },
+              { id: 'ukg', name: 'LKG', label: '4 to 5 Years • ICSE Syllabus' },
+              { id: 'kg-1', name: 'UKG', label: '5 to 6 Years • ICSE Syllabus' }
             ].map((program) => (
               <div key={program.id} className="p-6 rounded-xl border border-slate-800 bg-slate-950 flex flex-col justify-between min-h-[220px]">
                 <div className="space-y-4">
@@ -90,10 +96,12 @@ export default function AcademicsPage() {
             ))}
           </div>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Key Focus Parameters */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <SectionBg variant="arcs" tone="white" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-outfit uppercase text-left">Academic Highlights</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
@@ -127,7 +135,8 @@ export default function AcademicsPage() {
             </p>
           </div>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
     </div>
   );

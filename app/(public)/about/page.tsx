@@ -3,31 +3,35 @@
 import React from 'react';
 import Link from 'next/link';
 import { Sprout, Heart, GraduationCap, Star, ArrowRight } from 'lucide-react';
+import SectionBg from '@/components/SectionBg';
 
 export default function AboutPage() {
   return (
-    <div className="py-16 space-y-20 font-sans">
+    <div className="font-sans">
 
       {/* Editorial Page Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
+      <SectionBg variant="corner-tr" tone="pink" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-amber-600">Knowing Our Roots</span>
         <h1 className="text-4xl sm:text-5xl font-black font-outfit uppercase tracking-tight text-slate-900 leading-none">
-          About 12 Star Jam School
+          About 12 * JAM School PRV LTD
         </h1>
         <p className="text-slate-500 text-sm max-w-2xl leading-relaxed">
           A happy beginning. A strong foundation. A brighter tomorrow.
         </p>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Main Narrative Split */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionBg variant="center" tone="blush" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6 text-left">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 font-outfit">
               Play. Discover. Grow.
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed">
-              At 12 Star Jam School, we make the early years meaningful through play, discovery, creativity, and caring guidance. Our children learn at their own pace while building confidence, independence, communication, and essential life skills.
+              At 12 * JAM School PRV LTD, we make the early years meaningful through play, discovery, creativity, and caring guidance. Our children learn at their own pace while building confidence, independence, communication, and essential life skills.
             </p>
             <p className="text-slate-600 text-sm leading-relaxed font-semibold">
               Giving every child the right start for a confident tomorrow.
@@ -83,7 +87,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5 relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-slate-100">
             <img
               src="/images/school/classroom-about.jpeg"
-              alt="12 Star Jam School classroom"
+              alt="12 * JAM School PRV LTD classroom"
               className="w-full h-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1544717297-fa95b6ee9643?q=80&w=500';
@@ -91,11 +95,13 @@ export default function AboutPage() {
             />
           </div>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Chennai Campus Highlights & Layout */}
-      <section className="bg-slate-900 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
+      <SectionBg variant="corner-bl" tone="lavender" className="py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-slate-900/95 text-white rounded-3xl p-8 sm:p-12 space-y-8 text-left shadow-xl">
           <div className="max-w-2xl space-y-4">
             <div className="text-xs font-bold tracking-widest text-amber-400 uppercase">Our Setting</div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-outfit">A Safe & Happy Place to Grow</h2>
@@ -122,10 +128,12 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Navigation block to sub-about sections */}
-      <section className="max-w-3xl mx-auto px-4 text-center space-y-8">
+      <SectionBg variant="arcs" tone="white" className="py-16">
+      <div className="max-w-3xl mx-auto px-4 text-center space-y-8">
         <h2 className="text-2xl font-extrabold text-slate-900 font-outfit uppercase">Discover More</h2>
         <div className="flex justify-center">
           <Link
@@ -135,7 +143,8 @@ export default function AboutPage() {
             Vision & Mission
           </Link>
         </div>
-      </section>
+      </div>
+      </SectionBg>
 
     </div>
   );

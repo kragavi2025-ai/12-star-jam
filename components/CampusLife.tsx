@@ -12,7 +12,7 @@ export default function CampusLife() {
   ];
 
   return (
-    <section id="campus" className="py-20 bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative overflow-visible">
+    <section id="campus" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative overflow-visible">
       {/* Decorative starry background elements */}
       <div className="absolute -left-10 -top-8 w-24 h-24 text-purple-600/10 pointer-events-none select-none hidden lg:block z-0">
         <svg viewBox="0 0 100 100" fill="none" className="w-full h-full transform -rotate-12">

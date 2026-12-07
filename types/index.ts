@@ -44,3 +44,27 @@ export interface EnquiryForm {
   phone: string;
   message: string;
 }
+
+export interface SchoolCourse {
+  id: string;
+  title: string;
+  age_group: string;
+  duration: string;
+  description: string;
+  image_url: string;
+  status: 'draft' | 'published';
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SchoolExtracurricularActivity {
+  id: string;
+  heading: string;
+  description: string;
+  image_url: string;
+  status: 'draft' | 'published';
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}

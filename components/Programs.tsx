@@ -7,26 +7,26 @@ export default function Programs() {
   const programs = [
     {
       id: 'play-school',
-      title: 'Play School',
-      age: '1.5 – 2.5 Years',
+      title: 'Play School (Montessori Education)',
+      age: 'Age 2 to 3 Years',
       img: '/images/program-toddler.jpg'
     },
     {
       id: 'pre-kg',
       title: 'Pre-KG',
-      age: '2.5 – 3.5 Years',
+      age: '3 to 4 Years',
       img: '/images/program-primary.jpg'
     },
     {
       id: 'lkg',
       title: 'LKG',
-      age: '3.5 – 4.5 Years',
+      age: '4 to 5 Years',
       img: '/images/program-lower-elementary.jpg'
     },
     {
       id: 'ukg',
       title: 'UKG',
-      age: '4.5 – 5.5 Years',
+      age: '5 to 6 Years',
       img: '/images/program-upper-elementary.jpg'
     }
   ];

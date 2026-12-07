@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { X, Search, Loader2 } from 'lucide-react';
+import SectionBg from '@/components/SectionBg';
 
 interface GalleryItem {
   id: string;
@@ -85,18 +86,21 @@ export default function GalleryPage() {
     : items.filter(item => (item.category || 'Activities').toLowerCase() === selectedCategory.toLowerCase());
 
   return (
-    <div className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 font-sans">
+    <div className="font-sans">
       
-      <section className="text-left space-y-4">
+      <SectionBg variant="corner-tr" tone="pink" className="py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-amber-600">Visual Portfolio</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit uppercase tracking-tight">Media Gallery</h1>
         <p className="text-slate-500 text-sm max-w-2xl font-normal">
           Walkthrough our study rooms, outdoor campus sectors, interest club schedules and visual arts showcases at 12 JAM SCHOOL, Trichy.
         </p>
-      </section>
+      </div>
+      </SectionBg>
 
       {/* Category selector */}
-      <section className="flex flex-wrap items-center gap-3 text-left">
+      <SectionBg variant="center" tone="blush" className="py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-3 text-left">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -110,14 +114,17 @@ export default function GalleryPage() {
             {cat}
           </button>
         ))}
-      </section>
+      </div>
+      </SectionBg>
 
+      <SectionBg variant="corner-bl" tone="lavender" className="py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {loading ? (
         <div className="py-12 flex justify-center items-center text-slate-400">
           <Loader2 className="w-8 h-8 animate-spin" />
         </div>
       ) : (
-        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-left">
           {filteredItems.map((item) => (
             <div
               key={item.id}
@@ -145,8 +152,10 @@ export default function GalleryPage() {
               </div>
             </div>
           ))}
-        </section>
+        </div>
       )}
+      </div>
+      </SectionBg>
 
       {/* Lightbox Modal */}
       {selectedImage && (
